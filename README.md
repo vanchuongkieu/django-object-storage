@@ -1,18 +1,21 @@
 # Django Storage
 
 ## Supported backends
+
 - MinIO
 - Backblaze B2
 
 ## Installation
+
 ```bash
-pip install django-storage
+pip install django-object-storage
 ```
 
 ## Usage
 
 ### BackBlazeB2
-*Reads configuration from Django settings when not provided explicitly:*
+
+_Reads configuration from Django settings when not provided explicitly:_
 
 ```python
 # For Django 4.2+
@@ -80,4 +83,23 @@ STORAGES = {
 
 # For Django versions below 4.2
 DEFAULT_FILE_STORAGE = "django_object_storage.minio.MinIOStorage"
+```
+
+### Auto Static Files Storage
+
+- DEBUG = True -> StaticFilesStorage
+- DEBUG = False -> ManifestStaticFilesStorage
+
+```python
+# For Django 4.2+
+
+STORAGES = {
+    "default": {
+        "BACKEND": "django_object_storage.staticfiles.StaticFilesStorage",
+    },
+}
+
+# For Django versions below 4.2
+
+DEFAULT_FILE_STORAGE = "django_object_storage.staticfiles.StaticFilesStorage"
 ```
